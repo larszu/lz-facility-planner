@@ -1,5 +1,18 @@
 # LZ Facility Planner
 
+> **Aufgegangen im [LZ Cable Planner](https://github.com/larszu/cable-planner).**
+> Dieses Repo wird nicht weiterentwickelt. Das Gebäude liegt dort im Projekt
+> (Modul *Building*, *Werkzeuge → Gebäude…*): Etagen und Räume,
+> Anschlusspunkte, Verteilungen und Stromkreise, Trassen, Hausstrecken mit
+> Adern, Schaltstellen, die Klinken der Haussteuerung samt ETS-Import.
+> `.avfacility`-Dateien (v1 und v2) werden dort vollständig eingelesen und
+> wieder geschrieben — nichts geht verloren, auch nicht Mängel, Grundriss-
+> Verweise und Lagen. Übernahme und Stand:
+> [cable-planner#1374](https://github.com/larszu/cable-planner/issues/1374).
+>
+> **Merged into the [LZ Cable Planner](https://github.com/larszu/cable-planner).**
+> This repository is no longer developed; `.avfacility` files open there.
+
 > **Venue and building infrastructure planner for events** — connection points,
 > power distribution and circuits, named KNX/DALI building-control points, and a
 > return path for defects. Offline-first Electron desktop app, part of the
