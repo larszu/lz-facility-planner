@@ -107,5 +107,9 @@
       "gatekeeperAssess": false
     }
   },
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "overrides": {
+    "tar": "^8.0.2",
+    "node-gyp": "^13.2.0"
+  }
 }
