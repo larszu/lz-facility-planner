@@ -24,6 +24,7 @@
 // ───────────────────────────────────────────────────────────────────────────
 import { useEffect } from 'react'
 import { useT, type Sprache } from '../i18n'
+import { useGebaeudeStore } from '../domain/store/gebaeudeStore'
 import { ThemaUmschalter } from './ThemaUmschalter'
 import hauptlogo from '../assets/brand/lzm_hauptlogo_navy.svg'
 
@@ -36,6 +37,8 @@ const SPRACHEN: { id: Sprache; titel: string }[] = [
 
 export function Einstellungen({ onClose }: { onClose: () => void }) {
   const { t, sprache, setzeSprache } = useT()
+  const projektnummer = useGebaeudeStore((s) => s.gebaeude.projektnummer)
+  const projektnummerSetzen = useGebaeudeStore((s) => s.projektnummerSetzen)
 
   useEffect(() => {
     const esc = (e: KeyboardEvent) => {
@@ -76,6 +79,23 @@ export function Einstellungen({ onClose }: { onClose: () => void }) {
                 <span>{s.titel}</span>
               </label>
             ))}
+          </section>
+          <section>
+            <h3>{t('settings.project', 'Project')}</h3>
+            <label className="wahl">
+              <span>{t('settings.project.number', 'Project no.')}</span>
+              <input
+                value={projektnummer ?? ''}
+                placeholder="2026_042"
+                onChange={(e) => projektnummerSetzen(e.target.value)}
+              />
+            </label>
+            <p className="leise">
+              {t(
+                'settings.project.hint',
+                'The central project number, e.g. 2026_042 (software: S2026_042). It is saved in the building file and shown in the header.',
+              )}
+            </p>
           </section>
           <section>
             <h3>{t('settings.theme', 'Theme')}</h3>

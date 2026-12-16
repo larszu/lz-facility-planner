@@ -515,6 +515,8 @@ export interface Mangel {
 export interface Gebaeude {
   id: string
   name: string
+  /** Zentrale Projektnummer (`2026_NNN`, Software `S2026_NNN`, Altformat `P2026-NNN`); von Hand eingetragen, fehlt in aelteren Dateien. */
+  projektnummer?: string
   /** Die Etagen; ihre Reihenfolge ist die dieser Liste (cable-planner#911). */
   etagen: Etage[]
   raeume: Raum[]

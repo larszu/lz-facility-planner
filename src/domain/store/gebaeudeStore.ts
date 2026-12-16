@@ -123,6 +123,8 @@ interface GebaeudeState {
    * anderen — an dieser Zahl plant jemand eine Last.
    */
   gebaeudeSetzen: (g: Gebaeude) => void
+  /** Die zentrale Projektnummer; leer entfernt sie. */
+  projektnummerSetzen: (nummer: string) => void
 }
 
 const mit = (
@@ -156,6 +158,13 @@ export const useGebaeudeStore = create<GebaeudeState>((set, get) => ({
     set((s) => {
       const geheilt = heileGebaeude(g)
       return { gebaeude: geheilt, schreibfehler: sichern(geheilt) }
+    }),
+
+  projektnummerSetzen: (nummer) =>
+    mit(set, (g) => {
+      const { projektnummer: _alt, ...rest } = g
+      const neu = nummer.trim()
+      return neu ? { ...rest, projektnummer: neu } : rest
     }),
 
   etageAnlegen: (e) => {
