@@ -38,6 +38,13 @@ englische Quelltext: das ist die Rückfallebene und kein Fehler. Eine weitere
 Sprache ist eine Datei unter `src/i18n/` plus ein Eintrag in `WOERTERBUECHER` —
 keine Zeile Logik.
 
+Die **zentrale Projektnummer** (`2026_042`, Software `S2026_042`, das Altformat
+`P2026-042` bleibt gültig) trägst du unter **Einstellungen → Project** ein. Sie
+steht vor dem Gebäudenamen in der Kopfzeile und in der Gebäudedatei; ältere
+Dateien ohne Nummer laden wie bisher. Das Werkzeug liest bewusst keinen
+`.lzm-projekt.json`-Marker: der Hauptprozess hat keinen Datei-Zugriff (siehe
+CLAUDE.md), und der Browser verrät den Pfad einer Datei nicht.
+
 Die **Normbegriffe** übersetzt niemand: `TN-S`, `RCD Typ B`, `CEE 63`, `KNX`,
 `DALI` heissen in jeder Sprache so. Übersetzt wird, was das Werkzeug sagt —
 nicht, wie die Anlage heisst.

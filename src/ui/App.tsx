@@ -204,6 +204,7 @@ export function App() {
           ordnen darunter die Module. */}
       <Kopfzeile
         name={name}
+        projektnummer={gebaeude.projektnummer}
         onNeu={() => gebaeudeSetzen(leeresGebaeude('haus-1', t('building.default', 'Building')))}
         onSichern={(dateiname) => exportieren(dateiname)}
         onLaden={(datei) => void importieren(datei)}

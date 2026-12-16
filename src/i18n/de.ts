@@ -346,6 +346,10 @@ export const de: Record<string, string> = {
   'settings.language': 'Sprache',
   'settings.language.hint':
     'Englisch ist die Quellsprache, Deutsch eine Übersetzung. Fehlt ein Eintrag, erscheint der englische Text.',
+  'settings.project': 'Projekt',
+  'settings.project.hint':
+    'Die zentrale Projektnummer, z. B. 2026_042 (Software: S2026_042). Sie steht in der Gebäudedatei und in der Kopfzeile.',
+  'settings.project.number': 'Projekt-Nr.',
   'settings.theme': 'Darstellung',
   'settings.theme.dark': 'Dunkel',
   'settings.theme.hint': 'Dem System folgen, immer hell oder immer dunkel. Die Wahl bleibt auf diesem Gerät.',

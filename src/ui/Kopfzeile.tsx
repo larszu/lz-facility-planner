@@ -43,13 +43,15 @@ import { ThemaUmschalter } from './ThemaUmschalter'
 interface Props {
   /** Der Gebäudename — er steht links wie der App-Name im Cable Planner. */
   name: string
+  /** Die zentrale Projektnummer, wenn eingetragen — steht vor dem Namen. */
+  projektnummer?: string
   onNeu: () => void
   /** Ohne Namen: der Vorgabename. Mit Namen: „Speichern unter…". */
   onSichern: (dateiname?: string) => void
   onLaden: (datei: File) => void
 }
 
-export function Kopfzeile({ name, onNeu, onSichern, onLaden }: Props) {
+export function Kopfzeile({ name, projektnummer, onNeu, onSichern, onLaden }: Props) {
   const { t } = useT()
   const [einstellungenOffen, setEinstellungenOffen] = useState(false)
   const dateiFeld = useRef<HTMLInputElement>(null)
@@ -66,7 +68,7 @@ export function Kopfzeile({ name, onNeu, onSichern, onLaden }: Props) {
         <span className="kopf-signet" role="img" aria-label="Lars Zumpe Medienproduktion">
           <Signet />
         </span>
-        <span className="marke">{name || t('building.default', 'Building')}</span>
+        <span className="marke">{projektnummer?.trim() ? `${projektnummer.trim()} · ` : ''}{name || t('building.default', 'Building')}</span>
 
         <Menue label={t('menu.file', 'File')}>
           {(zu) => (
