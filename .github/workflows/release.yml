@@ -189,7 +189,7 @@ jobs:
         #
         # `latest.yml` und `latest-mac.yml` liest die installierte App, wenn sie
         # nach Updates sucht (#41). Ein ZIP fuer den Mac gibt es nicht: selbst
-        # ersetzen kann sich die App dort ohne Developer-ID-Signatur nicht.
+        # ersetzt sich die App dort noch nicht, sie oeffnet die Release-Seite.
         shell: bash
         run: |
           set -eu
