@@ -28,6 +28,8 @@ interface Wunsch {
   klicks?: number[]
   version?: string
   fehler?: Error
+  /** electron-updater liefert `null`: es hat gar nicht nachgesehen. */
+  ohneErgebnis?: boolean
   ladefehler?: Error
   platform?: string
   portable?: boolean
@@ -47,6 +49,7 @@ function baue(w: Wunsch = {}) {
     checkForUpdates: async () => {
       rufe.push('check')
       if (w.fehler) throw w.fehler
+      if (w.ohneErgebnis) return null
       return { updateInfo: { version: w.version ?? '9.9.0', releaseDate: '2027-01-05T08:00:00Z', releaseNotes: '<ul><li>A &amp; B</li></ul>' } }
     },
     downloadUpdate: async () => {
@@ -128,6 +131,7 @@ describe('Was schiefgeht, wird gesagt — aber nicht beim Start', () => {
   it.each([
     [{ fehler: new Error('net::ERR_INTERNET_DISCONNECTED') }, 'Keine Verbindung'],
     [{ fehler: new Error('Cannot find latest.yml') }, 'Die Prüfung hat nicht geklappt'],
+    [{ ohneErgebnis: true }, 'Die Prüfung hat nicht geklappt'],
     [{ version: '0.2.2' }, 'Du bist auf dem neuesten Stand'],
     [{ version: '0.1.0' }, 'Du bist auf dem neuesten Stand'],
     [{ packaged: false }, 'Nach Updates sucht nur die installierte App.'],

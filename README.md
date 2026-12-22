@@ -260,7 +260,7 @@ Alle Farben, Rundungen und Schatten stehen als Tokens in `src/tokens.css`
 `src/index.css` nichts an ihnen vorbei setzt.
 
 **Updates.** Die installierte App sucht beim Start und unter *Help → Check for
-updates…* nach einer neuen Version. Gibt es beim Start keine, bleibt sie still.
+updates…* nach einer neuen Version (unter Windows blendet Alt das Menü ein). Gibt es beim Start keine, bleibt sie still.
 Laden und Installieren sind zwei weitere Schritte, jeder mit eigener Frage; beim
 Beenden installiert sich nichts. Selbst ersetzen kann sich nur die Fassung aus
 dem Windows-Installer: Sie vergleicht die geladene Datei mit der SHA-512 aus
