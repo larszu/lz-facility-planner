@@ -1,8 +1,8 @@
 name: Release
 
 # Installer fuer Windows und macOS aus einem Tag — dieselbe Form wie im
-# cable-planner, mit zwei bewussten Unterschieden, die weiter unten je an
-# ihrer Stelle stehen (kein Universal-Merge, kein Auto-Update-Manifest).
+# cable-planner, mit einem bewussten Unterschied, der weiter unten an seiner
+# Stelle steht (kein Universal-Merge).
 #
 # Ausgeloest von `v*`. `workflow_dispatch` baut ohne Tag und veroeffentlicht
 # dann NICHT: die beiden hinteren Jobs haengen an `startsWith(github.ref,
@@ -29,9 +29,11 @@ jobs:
           - os: windows-latest
             name: windows
             script: dist:win
+            manifest: latest.yml
           - os: macos-latest
             name: macos
             script: dist:mac
+            manifest: latest-mac.yml
 
     runs-on: ${{ matrix.os }}
 
@@ -99,6 +101,15 @@ jobs:
         shell: bash
         run: ls -lh release/ || true
 
+      - name: Update-Manifest gegen die gebauten Dateien pruefen
+        # Die installierte App glaubt diesem Manifest (#41): Version, Dateiname,
+        # Groesse und SHA-512 muessen stimmen, sonst scheitert das Update erst
+        # beim Nutzer.
+        shell: bash
+        run: |
+          set -eu
+          node scripts/release-manifest.mjs release "$(node -p "require('./package.json').version")" "${{ matrix.manifest }}"
+
       - name: Upload artifacts
         uses: actions/upload-artifact@v6
         with:
@@ -106,6 +117,8 @@ jobs:
           path: |
             release/*.exe
             release/*.dmg
+            release/*.blockmap
+            release/latest*.yml
           # Laut scheitern statt ein leeres Artefakt hochzuladen: sonst
           # entsteht ein Release, dem eine ganze Plattform fehlt, und die
           # Release-Seite sieht dabei aus wie jede andere.
@@ -129,12 +142,9 @@ jobs:
         # `if-no-files-found: error` sichert je Job, dass IRGENDWAS da ist;
         # hier wird geprueft, dass JEDE Gattung da ist.
         #
-        # UNTERSCHIED ZUM CABLE-PLANNER, UND ER IST ABSICHT: dort stehen hier
-        # zusaetzlich `*.zip`, `latest.yml` und `latest-mac.yml`. Die braucht
-        # dessen eingebauter Auto-Updater. Dieses Werkzeug hat keinen — eine
-        # Zeile fuer eine Datei, die niemand baut und niemand liest, waere ein
-        # Dauer-Fehlalarm und entwertete die beiden Zeilen, auf die es ankommt.
-        # Kommt hier je ein Updater dazu, kommen die drei Zeilen mit ihm.
+        # `latest.yml` und `latest-mac.yml` liest die installierte App, wenn sie
+        # nach Updates sucht (#41). Ein ZIP fuer den Mac gibt es nicht: selbst
+        # ersetzen kann sich die App dort ohne Developer-ID-Signatur nicht.
         shell: bash
         run: |
           set -eu
@@ -158,6 +168,8 @@ jobs:
           # Release verursacht. Zwei Dateien sind ein Download mehr fuer den
           # Nutzer und ein Ausfallgrund weniger.
           pruefe '*.dmg' 2 'macOS: je ein DMG fuer Intel und Apple Silicon (macos-Job)'
+          pruefe 'latest.yml' 1 'Update-Manifest Windows (windows-Job)'
+          pruefe 'latest-mac.yml' 1 'Update-Manifest macOS (macos-Job)'
           if [ "$fehlt" -ne 0 ]; then
             echo
             echo "Ein halbes Release ist schlimmer als keines: es sieht auf der"
@@ -172,6 +184,8 @@ jobs:
           files: |
             artifacts/**/*.exe
             artifacts/**/*.dmg
+            artifacts/**/*.blockmap
+            artifacts/**/latest*.yml
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

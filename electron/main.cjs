@@ -17,13 +17,15 @@
 // Aufnahmen auf demselben Rechner. Das steht auch in der README; hier steht
 // es, weil an dieser Datei jemand vorbeikommt, der es sonst annimmt.
 //
-// KEIN AUTO-UPDATER. Der cable-planner hat einen und muss deshalb
-// `latest.yml`/`latest-mac.yml` an sein Release haengen. Hier gibt es keinen;
-// die Release-Vollstaendigkeits-Pruefung in `release.yml` verlangt deshalb
-// genau die Dateien, die wirklich gebaut werden, und keine Zeile mehr.
+// UPDATES (#41) sind Sache dieser Huelle und laufen deshalb ganz hier: Pruefung
+// beim Start und ueber Hilfe → „Check for updates…", Systemdialoge, kein IPC
+// (`updater.cjs`, `updateAblauf.cjs`). Geladen und installiert wird nur auf
+// ausdrueckliche Zustimmung.
 // ───────────────────────────────────────────────────────────────────────────
-const { app, BrowserWindow, shell } = require('electron')
+const { app, BrowserWindow, Menu, dialog, shell } = require('electron')
 const path = require('path')
+const { createUpdates } = require('./updater.cjs')
+const { updateAblauf, TEXTE } = require('./updateAblauf.cjs')
 
 // `userData` leitet Electron aus `productName` ab. Seit der Umbenennung in
 // „LZ Facility Planner" laege die localStorage-Aufnahme sonst in einem neuen,
@@ -74,7 +76,54 @@ function fensterAnlegen() {
   })
 }
 
-app.whenReady().then(fensterAnlegen)
+// ── Updates (#41) ──────────────────────────────────────────────────────────
+/** Die Sprache steht im Speicher des Fensters (`src/i18n/index.ts`). Gelesen
+ *  wird nur dieser eine Schluessel; geschrieben wird von hier aus nichts. */
+async function sprache() {
+  try {
+    const wahl = await fenster.webContents.executeJavaScript("localStorage.getItem('facility-planner:sprache')")
+    return wahl === 'de' ? 'de' : 'en'
+  } catch {
+    return 'en'
+  }
+}
+
+const updates = createUpdates({
+  loadUpdater: () => require('electron-updater').autoUpdater,
+  app,
+  shell,
+  platform: process.platform,
+  portable: !!process.env.PORTABLE_EXECUTABLE_FILE,
+  send: (e) => { void ablauf.ereignis(e) },
+})
+const ablauf = updateAblauf({
+  updates,
+  sprache,
+  zeige: (optionen) => (fenster ? dialog.showMessageBox(fenster, optionen) : dialog.showMessageBox(optionen)),
+  fortschritt: (anteil) => { if (fenster) fenster.setProgressBar(anteil) },
+})
+
+/** Das uebliche Menue plus ein Eintrag. Ohne eigenes Menue gaebe es keinen Ort
+ *  fuer die Pruefung; Kopieren, Zoom und Beenden kommen aus den Rollen. */
+async function menueAnlegen() {
+  const x = TEXTE[await sprache()]
+  Menu.setApplicationMenu(Menu.buildFromTemplate([
+    ...(process.platform === 'darwin' ? [{ role: 'appMenu' }] : []),
+    { role: 'fileMenu' },
+    { role: 'editMenu' },
+    { role: 'viewMenu' },
+    { role: 'windowMenu' },
+    { role: 'help', label: x.hilfe, submenu: [{ label: x.menue, click: () => { void ablauf.pruefe(true) } }] },
+  ]))
+}
+
+app.whenReady().then(() => {
+  fensterAnlegen()
+  fenster.webContents.once('did-finish-load', () => {
+    void menueAnlegen()
+    void ablauf.pruefe(false)
+  })
+})
 
 app.on('window-all-closed', () => {
   app.quit()

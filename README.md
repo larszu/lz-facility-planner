@@ -259,6 +259,19 @@ Alle Farben, Rundungen und Schatten stehen als Tokens in `src/tokens.css`
 `markenPalette.node.test.ts` misst die Werte in beiden Modi und dass
 `src/index.css` nichts an ihnen vorbei setzt.
 
+**Updates.** Die installierte App sucht beim Start und unter *Help → Check for
+updates…* nach einer neuen Version. Gibt es beim Start keine, bleibt sie still.
+Laden und Installieren sind zwei weitere Schritte, jeder mit eigener Frage; beim
+Beenden installiert sich nichts. Selbst ersetzen kann sich nur die Fassung aus
+dem Windows-Installer: Sie vergleicht die geladene Datei mit der SHA-512 aus
+`latest.yml`. Auf dem Mac und in der portablen Fassung nennt die App die neue
+Version und öffnet die Release-Seite. Gebäude und Einstellungen bleiben. Das
+Manifest selbst ist noch nicht signiert (#41); `scripts/release-manifest.mjs`
+hält einen Release an, dessen Manifest nicht zu den Dateien passt. Fassungen
+ohne diesen Menüeintrag einmal von Hand über die
+[Release-Seite](https://github.com/larszu/lz-facility-planner/releases/latest)
+aktualisieren.
+
 **Keine gekaufte Signatur.** Die macOS-Pakete tragen eine Ad-hoc-Signatur, die
 Windows-Installer gar keine. Beim ersten Start meldet sich der jeweilige
 Wächter des Betriebssystems; das ist erwartet und kein Zeichen eines defekten
