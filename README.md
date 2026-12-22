@@ -273,10 +273,10 @@ ohne diesen Menüeintrag einmal von Hand über die
 [Release-Seite](https://github.com/larszu/lz-facility-planner/releases/latest)
 aktualisieren.
 
-**Keine gekaufte Signatur.** Die macOS-Pakete tragen eine Ad-hoc-Signatur, die
-Windows-Installer gar keine. Beim ersten Start meldet sich der jeweilige
-Wächter des Betriebssystems; das ist erwartet und kein Zeichen eines defekten
-Downloads.
+**Signatur.** Die macOS-Pakete sind mit Developer ID signiert und von Apple
+notarisiert, sie öffnen mit normalem Doppelklick. Die Windows-Installer sind
+unsigniert: SmartScreen meldet sich beim ersten Start, das ist erwartet und kein
+Zeichen eines defekten Downloads.
 
 ## Stand
 
