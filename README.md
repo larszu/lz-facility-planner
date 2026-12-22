@@ -233,9 +233,10 @@ die Installer `LZ-Facility-Planner-Setup-<version>.exe`,
 `Facility Planner` (festgenagelt in `electron/main.cjs`), damit eine vorhandene
 Aufnahme nach dem Update nicht verschwindet.
 
-**Icon und Logo.** App-Icon in `build/` (`icon.svg` ist die Vorlage, daneben
-`icon.png` und `icon.ico` für electron-builder), Favicon und Apple-Touch-Icon in
-`public/`. Die Logos der Lars Zumpe Medienproduktion liegen als Originalkontur
+**Icon und Logo.** App-Icon in `build/` (`icon.svg`, `icon.png`, `icon.icns`,
+`icon.ico` für electron-builder), Favicon und Apple-Touch-Icon in `public/`.
+Alle diese Dateien kommen aus [larszu/lz-icons](https://github.com/larszu/lz-icons)
+(`python3 verteilen.py lz-facility-planner`) und werden hier nie neu gezeichnet. Die Logos der Lars Zumpe Medienproduktion liegen als Originalkontur
 in `src/assets/brand/`: das Signet „lz." mit Tally-Punkt steht links in der
 Kopfzeile, das Hauptlogo unter *Einstellungen → About*. Beide stehen nur in
 den Kit-Farben (Navy auf Hell, Off-White auf Dunkel, Punkt immer Tally-Rot)
