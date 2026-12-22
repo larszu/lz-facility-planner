@@ -27,7 +27,9 @@ npm run dist:mac       # macOS-DMGs (x64 + arm64) nach release/
 `.github/workflows/release.yml` (Tag `v*`), die Web-Seite aus
 `.github/workflows/pages.yml` (Push auf `main`), die eingebettete Fassung aus
 der Suite. Der Electron-Hauptprozess bringt bewusst KEINE zusaetzliche
-Faehigkeit mit — kein IPC, kein Preload, kein Datei-Zugriff. Wer hier einen
+Faehigkeit am Gebaeude mit — kein IPC, kein Preload, kein Datei-Zugriff. Die
+Updates (`electron/updater.cjs`, `updateAblauf.cjs`) laufen deshalb ganz im
+Hauptprozess und fragen ueber Systemdialoge. Wer hier einen
 zweiten Schreibweg anlegt, hat zwei Fassungen derselben Sache.
 
 ## Die zwei Regeln, die dieses Repo tragen
