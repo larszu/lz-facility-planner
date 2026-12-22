@@ -69,7 +69,8 @@
     "appId": "com.larszumpe.facilityplanner",
     "productName": "LZ Facility Planner",
     "directories": {
-      "output": "release"
+      "output": "release",
+      "buildResources": "build"
     },
     "publish": [
       {
@@ -87,7 +88,8 @@
       "target": [
         "nsis",
         "portable"
-      ]
+      ],
+      "icon": "build/icon.ico"
     },
     "portable": {
       "artifactName": "LZ-Facility-Planner-Portable-${version}.${ext}"
@@ -110,6 +112,7 @@
           "arch": "arm64"
         }
       ],
+      "icon": "build/icon.icns",
       "category": "public.app-category.utilities",
       "artifactName": "LZ-Facility-Planner-${version}-${arch}.${ext}",
       "identity": "-",
